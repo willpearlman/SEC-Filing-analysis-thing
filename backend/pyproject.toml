@@ -24,6 +24,7 @@ dev = [
 [project.scripts]
 ingest = "app.cli:main"
 statement-coverage = "app.coverage:main"
+dcf = "app.export_dcf:main"
 
 [tool.setuptools]
 packages = ["app"]

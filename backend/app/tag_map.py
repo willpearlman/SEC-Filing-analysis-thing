@@ -34,6 +34,25 @@ def _one_of(name: str, *tags: str | Tags) -> tuple[Part, ...]:
 
 _PRETAX = "IncomeLossFromContinuingOperationsBeforeIncomeTaxes"
 
+_SHORT_TERM_DEBT = (
+    Part(
+        "current portion of long-term debt",
+        (
+            Tags(("LongTermDebtCurrent",)),
+            Tags(("LongTermDebtAndCapitalLeaseObligationsCurrent",)),
+            Tags(("LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",)),
+        ),
+    ),
+    Part(
+        "short-term debt",
+        (
+            Tags(("ShortTermBorrowings",)),
+            Tags(("CommercialPaper", "OtherShortTermBorrowings"), need_all=False),
+        ),
+        required=False,
+    ),
+)
+
 LINE_ITEMS = (
     LineItem(
         "revenue",
@@ -88,25 +107,11 @@ LINE_ITEMS = (
                     Tags(("LongTermDebtAndCapitalLeaseObligations",)),
                 ),
             ),
-            Part(
-                "current portion of long-term debt",
-                (
-                    Tags(("LongTermDebtCurrent",)),
-                    Tags(("LongTermDebtAndCapitalLeaseObligationsCurrent",)),
-                    Tags(("LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",)),
-                ),
-            ),
-            Part(
-                "short-term debt",
-                (
-                    Tags(("ShortTermBorrowings",)),
-                    Tags(("CommercialPaper", "OtherShortTermBorrowings"), need_all=False),
-                ),
-                required=False,
-            ),
+            *_SHORT_TERM_DEBT,
         ),
         instant=True,
     ),
+    LineItem("short_term_debt", _SHORT_TERM_DEBT, instant=True),  # also part of total_debt
     LineItem(
         "diluted_shares",
         _one_of("diluted shares", "WeightedAverageNumberOfDilutedSharesOutstanding"),

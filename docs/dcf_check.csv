@@ -1,0 +1,57 @@
+section,item,period_end,value,unit,how,accession,filing_url
+company,ticker,,AAPL,,,,
+reported,revenue,2026-09-26,478834000000,USD,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,revenue,2025-09-27,416161000000,USD,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,revenue,2024-09-28,391035000000,USD,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,revenue,2023-09-30,383285000000,USD,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,0000320193-25-000079,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+reported,revenue,2022-09-24,394328000000,USD,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,0000320193-24-000123,https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
+reported,pretax_income,2026-09-26,159237000000,USD,us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,pretax_income,2025-09-27,132729000000,USD,us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,pretax_income,2024-09-28,123485000000,USD,us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,pretax_income,2023-09-30,113736000000,USD,us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,0000320193-25-000079,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+reported,pretax_income,2022-09-24,119103000000,USD,us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest,0000320193-24-000123,https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
+reported,tax_expense,2026-09-26,27062000000,USD,us-gaap:IncomeTaxExpenseBenefit,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,tax_expense,2025-09-27,20719000000,USD,us-gaap:IncomeTaxExpenseBenefit,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,tax_expense,2024-09-28,29749000000,USD,us-gaap:IncomeTaxExpenseBenefit,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,tax_expense,2023-09-30,16741000000,USD,us-gaap:IncomeTaxExpenseBenefit,0000320193-25-000079,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+reported,tax_expense,2022-09-24,19300000000,USD,us-gaap:IncomeTaxExpenseBenefit,0000320193-24-000123,https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
+reported,ebit,2026-09-26,158063000000,USD,us-gaap:OperatingIncomeLoss,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,ebit,2025-09-27,133050000000,USD,us-gaap:OperatingIncomeLoss,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,ebit,2024-09-28,123216000000,USD,us-gaap:OperatingIncomeLoss,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,d_and_a,2026-09-26,13423000000,USD,us-gaap:DepreciationDepletionAndAmortization,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,d_and_a,2025-09-27,11698000000,USD,us-gaap:DepreciationDepletionAndAmortization,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,d_and_a,2024-09-28,11445000000,USD,us-gaap:DepreciationDepletionAndAmortization,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,capex,2026-09-26,9041000000,USD,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,capex,2025-09-27,12715000000,USD,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,capex,2024-09-28,9447000000,USD,us-gaap:PaymentsToAcquirePropertyPlantAndEquipment,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,current_assets,2026-09-26,173857000000,USD,us-gaap:AssetsCurrent,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,current_assets,2025-09-27,147957000000,USD,us-gaap:AssetsCurrent,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,current_assets,2024-09-28,152987000000,USD,us-gaap:AssetsCurrent,0000320193-25-000079,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+reported,cash,2026-09-26,36305000000,USD,us-gaap:CashAndCashEquivalentsAtCarryingValue,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,cash,2025-09-27,35934000000,USD,us-gaap:CashAndCashEquivalentsAtCarryingValue,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,cash,2024-09-28,29943000000,USD,us-gaap:CashAndCashEquivalentsAtCarryingValue,0000320193-25-000079,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+reported,current_liabilities,2026-09-26,169915000000,USD,us-gaap:LiabilitiesCurrent,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,current_liabilities,2025-09-27,165631000000,USD,us-gaap:LiabilitiesCurrent,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,current_liabilities,2024-09-28,176392000000,USD,us-gaap:LiabilitiesCurrent,0000320193-25-000079,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+reported,short_term_debt,2026-09-26,11903000000,USD,us-gaap:LongTermDebtCurrent + us-gaap:CommercialPaper,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,short_term_debt,2025-09-27,20329000000,USD,us-gaap:LongTermDebtCurrent + us-gaap:CommercialPaper,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,short_term_debt,2024-09-28,20879000000,USD,us-gaap:LongTermDebtCurrent + us-gaap:CommercialPaper,0000320193-25-000079,https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm
+reported,total_debt,2026-09-26,80111000000,USD,us-gaap:LongTermDebtNoncurrent + us-gaap:LongTermDebtCurrent + us-gaap:CommercialPaper,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+reported,diluted_shares,2026-09-26,14720306000,shares,us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding,0000320193-26-000026,https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm
+assumption,revenue,,478834000000,USD,Latest fiscal year,,
+assumption,year1_growth,,0.049740229343105154596347979,fraction,(latest revenue / revenue 4 years earlier) ^ (1/4) - 1,,
+assumption,ebit_margin,,0.3221767765915258586502647683,fraction,Sum of last 3 years' EBIT / sum of last 3 years' revenue,,
+assumption,tax_rate,,0.1751854879760600965617239199,fraction,Sum of last 5 years' tax expense / sum of last 5 years' pretax income,,
+assumption,d_and_a_rate,,0.02843324028210850446723637862,fraction,Sum of last 3 years' D&A / sum of last 3 years' revenue,,
+assumption,capex_rate,,0.02426304207522375061234963415,fraction,Sum of last 3 years' capex / sum of last 3 years' revenue,,
+assumption,working_capital_rate,,-0.06703420604496007091591953531,fraction,"Sum of last 3 years' operating working capital / sum of last 3 years' revenue, where operating working capital = (current assets - cash) - (current liabilities - short-term debt)",,
+assumption,wacc,,0.09,fraction,"Fixed default: judgment, not from filings",,
+assumption,terminal_growth,,0.025,fraction,"Fixed default: judgment, not from filings",,
+assumption,debt,,80111000000,USD,Latest fiscal year-end total debt,,
+assumption,cash,,36305000000,USD,Latest fiscal year-end cash and cash equivalents; excludes marketable securities,,
+assumption,diluted_shares,,14720306000,shares,Latest fiscal year weighted average,,
+method,forecast_years,,5,,Year 1 is the first fiscal year after the latest reported one,,
+method,growth_path,,equal steps,,"year1_growth in year 1, reaching terminal_growth in year 5",,
+method,cash_flow_timing,,year-end,,Year n is discounted by (1 + wacc) ^ n,,
+method,working_capital_change,,rate x revenue increase,,working_capital_rate x (this year's revenue - last year's); an increase lowers FCFF,,
+method,terminal_value,,Gordon growth,,"Year 5 FCFF grown once, discounted as year 5",,
