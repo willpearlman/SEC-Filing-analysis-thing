@@ -26,3 +26,8 @@ React, TypeScript, Vite. Anthropic Python SDK.
 - Ask before adding a dependency not listed here.
 - At the end, update docs/PROGRESS.md in under 40 lines: done, decisions, known issues, next.
 - Final message: under 10 lines, with test results and anything unverified.
+## Roles
+- Claude writes all code, tests, and docs. Will directs, sets requirements, and reviews.
+- Log each major decision in docs/DECISIONS.md: options, choice, reason, who decided.
+- End each phase with a review checklist: what to check, how, and the expected result. No code reading required.
+- Only Will writes in docs/REVIEW.md. Never fill it in or claim he checked something.
