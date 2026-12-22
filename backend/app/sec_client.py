@@ -83,7 +83,7 @@ class SecClient:
         return data
 
     def _cache_path(self, url: str) -> Path:
-        return self._cache_dir / httpx.URL(url).path.lstrip("/")
+        return cache_path(self._cache_dir, url)
 
     @staticmethod
     def _save(path: Path, body: bytes) -> None:
@@ -132,6 +132,10 @@ class SecClient:
             if wait > 0:
                 self._sleep(wait)
         self._last_request = self._clock()
+
+
+def cache_path(cache_dir: Path, url: str) -> Path:
+    return cache_dir / httpx.URL(url).path.lstrip("/")
 
 
 def _replace(source: Path, target: Path) -> None:

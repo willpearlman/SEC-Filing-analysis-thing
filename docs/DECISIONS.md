@@ -67,3 +67,17 @@
 | Page numbers in the text | Leave, or strip | Strip lines holding only a page number, for both versions | They split sentences and caused false rejections | Claude |
 | Insight sample for review | Best ones, or random | Random with a fixed seed, 4 per final company | Nobody can pick flattering examples | Will, on Claude's proposal |
 | Effort level | low to max | `medium` | The model's default | Claude |
+
+## Phase 6: API and UI (2026-12-22)
+
+| Decision | Options | Choice | Reason | Decided by |
+|---|---|---|---|---|
+| Where the math runs | - | Only in the API; the page formats numbers | Requirement | Will |
+| Page layout | - | One plain, dense page: reported table, DCF, insights | Will asked for a finance-tool look | Will, on Claude's proposal |
+| Companies in search | Every ticker, or loaded ones | Loaded ones, with no fixed list, so coverage grows as companies are loaded | A search should not trigger downloads | Will, on Claude's proposal |
+| AI calls from the page | Extract on demand, or show saved | Show saved v2 insights only | A page view should never cost money | Will, on Claude's proposal |
+| Missing DCF input | Stop, or let the user fill it | Stop and name it; the user can enter a value marked as not reported | Nothing is invented, but the page stays usable | Will, on Claude's proposal |
+| Changing reported inputs | Allow or refuse | The API refuses, unless the value is missing | Keeps reported data and estimates apart | Will approved read-only; Claude enforced it in the API |
+| P&G and McDonald's gaps | Fix tags now, or later | Later, as a separate proposal | They test the missing-data states | Will, on Claude's proposal |
+| Quote check | Trust the saved result, or repeat it | Repeat it against the saved filing before showing anything | An unverified quote can never appear | Claude |
+| Frontend tests | Add test libraries, or not | None; checked in a real browser | They would be new dependencies | Will, on Claude's proposal |
