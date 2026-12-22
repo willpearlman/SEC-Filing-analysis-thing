@@ -3,30 +3,34 @@
 Amounts are sent as strings, so no digits are lost on the way to the browser.
 """
 
+import gzip
 from collections.abc import Iterator
 from dataclasses import fields, replace
 from datetime import date
 from decimal import Decimal
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, ConfigDict
+from pydantic import AfterValidator, BaseModel, ConfigDict
 from sqlalchemy import case, create_engine, or_, select
 from sqlalchemy.orm import Session
 
-from app.config import SEC_CACHE_DIR
+from app.config import DATA_DIR, SEC_CACHE_DIR
 from app.db import database_url
 from app.dcf import Assumptions, DcfError, MissingInputError, scenarios, sensitivity, value
 from app.dcf_defaults import DERIVATIONS, Defaults, derive_available
-from app.extraction import Category, Insights, insight_problem
+from app.extraction import PROMPT_VERSION, Category, Insights, insight_problem
 from app.filing_text import SectionNotFoundError, html_to_text, select_sections
 from app.models import Company, Filing, LlmExtraction
 from app.sec_client import cache_path
+from app.seed import filing_text_path
 from app.statements import load_statements
 
 SEARCH_LIMIT = 20
-PROMPT_VERSION = "v2"
+LARGEST_EDIT = Decimal(10**18)
+SMALLEST_EDIT = Decimal("1e-12")
 ITEM_LABELS = {
     "revenue": "Revenue",
     "ebit": "EBIT",
@@ -106,23 +110,34 @@ class FinancialsOut(Out):
     rows: list[RowOut]
 
 
+def _check_size(number: Decimal) -> Decimal:
+    # Without this, a tiny request like 1e99999999 could tie up the server.
+    # copy_abs, because abs() does math and fails on exactly the numbers to refuse.
+    if number and not SMALLEST_EDIT <= number.copy_abs() <= LARGEST_EDIT:
+        raise ValueError("The number is too large or too small")
+    return number
+
+
+Edit = Annotated[Decimal, AfterValidator(_check_size)]
+
+
 class Overrides(BaseModel):
     """The user's own values. Anything left out keeps its default."""
 
     model_config = ConfigDict(extra="forbid")
 
-    revenue: Decimal | None = None
-    year1_growth: Decimal | None = None
-    ebit_margin: Decimal | None = None
-    tax_rate: Decimal | None = None
-    d_and_a_rate: Decimal | None = None
-    capex_rate: Decimal | None = None
-    working_capital_rate: Decimal | None = None
-    wacc: Decimal | None = None
-    terminal_growth: Decimal | None = None
-    debt: Decimal | None = None
-    cash: Decimal | None = None
-    diluted_shares: Decimal | None = None
+    revenue: Edit | None = None
+    year1_growth: Edit | None = None
+    ebit_margin: Edit | None = None
+    tax_rate: Edit | None = None
+    d_and_a_rate: Edit | None = None
+    capex_rate: Edit | None = None
+    working_capital_rate: Edit | None = None
+    wacc: Edit | None = None
+    terminal_growth: Edit | None = None
+    debt: Edit | None = None
+    cash: Edit | None = None
+    diluted_shares: Edit | None = None
 
 
 class InputOut(Out):
@@ -342,7 +357,7 @@ def extractions(company: LoadedCompany, session: DbSession) -> ExtractionsOut:
     )
     if not row:
         return ExtractionsOut(status="not_extracted")
-    source = _narrative(filing.filing_url)
+    source = _narrative(filing)
     if source is None:
         raise HTTPException(503, "The filing text is not saved here, so quotes cannot be checked")
     items = Insights.model_validate(row.output).items
@@ -358,13 +373,22 @@ def extractions(company: LoadedCompany, session: DbSession) -> ExtractionsOut:
     )
 
 
-def _narrative(filing_url: str) -> str | None:
-    path = cache_path(SEC_CACHE_DIR, filing_url)
-    return _read_narrative(path) if path.exists() else None
+def _narrative(filing: Filing) -> str | None:
+    saved = filing_text_path(filing.accession_number, DATA_DIR)
+    if saved.exists():
+        return _read_saved_text(saved)
+    html = cache_path(SEC_CACHE_DIR, filing.filing_url)
+    return _read_html(html) if html.exists() else None
 
 
-@lru_cache(maxsize=64)  # parsing a filing takes a second or two, and filings never change
-def _read_narrative(path) -> str | None:
+# Filings never change, so each is read once.
+@lru_cache(maxsize=16)
+def _read_saved_text(path: Path) -> str:
+    return gzip.decompress(path.read_bytes()).decode()
+
+
+@lru_cache(maxsize=16)
+def _read_html(path: Path) -> str | None:
     try:
         text = html_to_text(path.read_text(encoding="utf-8", errors="replace"))
         return select_sections(text).narrative

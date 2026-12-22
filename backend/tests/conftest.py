@@ -8,6 +8,7 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine, make_url, text
 
+from app.db import database_url
 from app.sec_client import SecClient
 
 ALEMBIC_INI = Path(__file__).parents[1] / "alembic.ini"
@@ -19,7 +20,7 @@ def empty_db(monkeypatch):
     """Create a throwaway database so the developer's own data is never touched."""
     if "DATABASE_URL" not in os.environ:
         pytest.skip("DATABASE_URL is not set")
-    url = make_url(os.environ["DATABASE_URL"])
+    url = make_url(database_url())
     name = f"test_{uuid.uuid4().hex}"
     admin = create_engine(url, isolation_level="AUTOCOMMIT")
     with admin.connect() as conn:

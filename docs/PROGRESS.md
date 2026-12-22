@@ -7,16 +7,11 @@
 - **Phase 4, DCF:** `app/dcf.py` is the pure engine; `app/dcf_defaults.py` derives the assumptions. AAPL base case: inputs in `docs/dcf_check.csv`, results in `docs/dcf_results.csv`.
 - **Phase 5, LLM extraction:** `evaluate` extracts insights and figures from 10-K text and writes `docs/eval_results.md` and `docs/insight_review.csv`. On 5 unseen companies, v1 and v2 both got 135 of 135 figures right; v2 had 0% of insight quotes rejected against 6.6%, at $0.0074 per filing against $0.0062. Total spent: $0.49.
 - **Phase 6, API and UI:** `backend/app/api.py` serves search, financials, DCF and extractions; `frontend/` is one company page. Checked in a browser for AAPL, WMT, and P&G's missing data.
+- **Phase 7, deployment:** one Docker image, `render.yaml` for Render with Neon, ten companies preloaded from `data/`, rate limits, README and `docs/INTERVIEW.md`. No secrets in git history.
 
-## Run it (PowerShell, from `backend/`)
-1. Copy `.env.example` to `.env` in the repo root. Set a password in both places and `SEC_USER_AGENT`.
-2. `docker compose up -d --wait`
-3. `py -3.12 -m venv .venv; .venv\Scripts\pip install -e ".[dev]"`
-4. Set `$env:DATABASE_URL` to the value in `.env`. Alembic and pytest do not load `.env`.
-5. `.venv\Scripts\alembic upgrade head`, then `.venv\Scripts\pytest`
-6. `.venv\Scripts\ingest AAPL`, then `.venv\Scripts\statement-coverage AAPL` or `.venv\Scripts\dcf AAPL`. All read `.env`.
-7. For LLM extraction, set `ANTHROPIC_API_KEY` and `LLM_SPEND_CAP_USD` in `.env`, then `.venv\Scripts\evaluate`. Finished calls are cached, so a repeat is free.
-8. Page: `.venv\Scripts\uvicorn app.main:app --port 8010`, then in `frontend/`: `npm install` once and `npm run dev`. Open http://localhost:5173.
+## Run it
+- See `README.md`: Quick start, Development and Deployment.
+- LLM work needs `ANTHROPIC_API_KEY` and `LLM_SPEND_CAP_USD` in `.env`. Finished calls are cached, so repeating `evaluate` is free.
 
 ## Decisions
 - All major decisions, with options and who decided, are in `docs/DECISIONS.md`.
@@ -24,7 +19,9 @@
 
 ## Known issues
 - The figure test is too easy to separate the prompts, and insight quality has no score until Will rates `docs/insight_review.csv`. v2 pads capex commentary when a filing says little (PG).
-- Before a rollout to users: bulk loading, extraction for new companies (only `evaluate` runs it now), and hosting.
+- Not deployed yet: Will creates the Render and Neon accounts. The visitor address header must be checked on the live site.
+- Before covering more companies: bulk loading, and extraction outside `evaluate`.
+- `docs/REVIEW.md` does not exist until Will writes it, so the README link to it is broken.
 - PG (cash) and MCD (pretax income) use tags outside the map, so their DCF needs values typed in.
 - The page has no automated tests.
 - WACC (9%) and terminal growth (2.5%) are judgment calls, the same for every company, and drive the value.
@@ -35,4 +32,4 @@
 - Database tests are skipped when `DATABASE_URL` is not set. CI always sets it.
 
 ## Next
-- Phase 7, when given.
+- Deploy, then fix the PG and MCD tags.

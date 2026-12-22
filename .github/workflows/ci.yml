@@ -27,7 +27,7 @@ jobs:
           --health-timeout 3s
           --health-retries 30
     env:
-      DATABASE_URL: postgresql+psycopg://sec:ci-only@localhost:5432/sec_filings
+      DATABASE_URL: postgresql://sec:ci-only@localhost:5432/sec_filings
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -55,3 +55,18 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  # Follows the README's quick start on a clean machine.
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up --build --detach --wait
+      - run: |
+          curl --fail --silent http://localhost:8010/ | grep "<title>SEC filing analysis</title>"
+          curl --fail --silent http://localhost:8010/api/companies/AAPL/extractions | grep '"status":"ready"'
+          curl --fail --silent -X POST -H "Content-Type: application/json" -d '{}' \
+            http://localhost:8010/api/companies/AAPL/dcf | grep '"value_per_share":"144.506'
+      - if: failure()
+        run: docker compose logs

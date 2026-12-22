@@ -1,0 +1,17 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: sec-filing-analysis
+    runtime: docker
+    plan: free
+    region: ohio # pick the same area for the Neon database
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      # Render asks for this once, when the service is created.
+      - key: DATABASE_URL
+        sync: false
+      # Not in Render's docs: check after the first deploy, as the README describes.
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+# There is no ANTHROPIC_API_KEY here on purpose: visitors must never trigger a paid call.

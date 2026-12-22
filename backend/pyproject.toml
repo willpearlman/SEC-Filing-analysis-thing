@@ -28,6 +28,8 @@ ingest = "app.cli:main"
 statement-coverage = "app.coverage:main"
 dcf = "app.export_dcf:main"
 evaluate = "app.evaluate:main"
+seed = "app.seed:main"
+serve = "app.start:main"
 
 [tool.setuptools]
 packages = ["app"]

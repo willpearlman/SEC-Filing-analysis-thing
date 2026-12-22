@@ -36,12 +36,11 @@ from app.extraction import (
     Year,
     figure_problem,
     insight_problem,
-    make_requests,
     parse_amount,
 )
 from app.filing_text import SectionNotFoundError, Sections, html_to_text, select_sections
 from app.ingest import ingest
-from app.llm import EFFORT, LlmError, run_all, total_spent
+from app.llm import EFFORT, LlmError, Request, run_all, total_spent
 from app.models import Company, Filing, LlmExtraction
 from app.sec_client import SecClient, SecError
 from app.statements import load_statements
@@ -172,6 +171,27 @@ def load_case(session: Session, sec: SecClient, ticker: str) -> Case:
     return Case(
         ticker, filing.cik, filing.accession_number, filing.filing_url, sections, error, truth
     )
+
+
+def make_requests(
+    cik: str, accession_number: str, sections: Sections, version: str, run: int
+) -> list[Request]:
+    return [
+        Request(
+            cik=cik,
+            accession_number=accession_number,
+            kind=kind,
+            prompt_version=version,
+            run=run,
+            prompt=(PROMPTS_DIR / version / f"{kind}.md").read_text(encoding="utf-8"),
+            text=text,
+            schema=schema,
+        )
+        for kind, text, schema in (
+            ("insights", sections.narrative, Insights),
+            ("financials", sections.statements, Financials),
+        )
+    ]
 
 
 def evaluate(

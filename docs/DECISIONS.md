@@ -81,3 +81,15 @@
 | P&G and McDonald's gaps | Fix tags now, or later | Later, as a separate proposal | They test the missing-data states | Will, on Claude's proposal |
 | Quote check | Trust the saved result, or repeat it | Repeat it against the saved filing before showing anything | An unverified quote can never appear | Claude |
 | Frontend tests | Add test libraries, or not | None; checked in a real browser | They would be new dependencies | Will, on Claude's proposal |
+
+## Phase 7: deployment (2026-12-22)
+
+| Decision | Options | Choice | Reason | Decided by |
+|---|---|---|---|---|
+| Host | Render paid ($7), Render free ($0), Railway, Fly.io | Render free with Neon free | Costs nothing; the app sleeps when idle. Claude had recommended the paid plan | Will |
+| Paid AI calls | - | No endpoint makes one, and the server has no key | Requirement: visitors must not trigger paid calls | Will |
+| Preloaded data | Download on first start, or keep in the repo | Keep in the repo, 1.5 MB | A clean clone needs no SEC downloads or API key | Will, on Claude's proposal |
+| Containers | Page and API apart, or together | One container | One free service, and no cross-site setup | Will, on Claude's proposal |
+| Rate limits | A library, or a small one of our own | Our own: 120 a minute per visitor, 300 overall | No new dependency; the overall limit holds even if addresses are faked | Will approved the approach, Claude chose the numbers |
+| Visitor's address | Trust a proxy header, or not | Trust `CF-Connecting-IP`, as a setting | Render's docs do not name a header, so it must be checked after deploying | Claude |
+| Startup work | Separate steps, or one process | One process updates the database, loads data and serves | Wakes faster on a small server | Claude |

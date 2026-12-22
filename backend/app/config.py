@@ -7,6 +7,8 @@ ENV_FILE = BACKEND_DIR.parent / ".env"
 SEC_CACHE_DIR = BACKEND_DIR / ".cache" / "sec"
 PROMPTS_DIR = BACKEND_DIR.parent / "prompts"
 DOCS_DIR = BACKEND_DIR.parent / "docs"
+DATA_DIR = BACKEND_DIR.parent / "data"
+WEB_DIR = BACKEND_DIR.parent / "frontend" / "dist"
 
 
 def load_env(path: Path = ENV_FILE) -> None:

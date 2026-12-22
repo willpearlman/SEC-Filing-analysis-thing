@@ -5,14 +5,12 @@ import unicodedata
 from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
+from functools import lru_cache
 
 from pydantic import BaseModel, ConfigDict
 
-from app.config import PROMPTS_DIR
-from app.filing_text import Sections
-from app.llm import Request
-
 MIN_QUOTE_WORDS = 5
+PROMPT_VERSION = "v2"  # the version whose insights are shown on the page
 
 
 class Category(StrEnum):
@@ -80,32 +78,11 @@ class Amount:
     rounding: Decimal  # the size of one unit in the last printed digit
 
 
-def make_requests(
-    cik: str, accession_number: str, sections: Sections, version: str, run: int
-) -> list[Request]:
-    return [
-        Request(
-            cik=cik,
-            accession_number=accession_number,
-            kind=kind,
-            prompt_version=version,
-            run=run,
-            prompt=(PROMPTS_DIR / version / f"{kind}.md").read_text(encoding="utf-8"),
-            text=text,
-            schema=schema,
-        )
-        for kind, text, schema in (
-            ("insights", sections.narrative, Insights),
-            ("financials", sections.statements, Financials),
-        )
-    ]
-
-
 def quote_problem(quote: str, source: str) -> str | None:
     """Return why a quote is rejected, or None if it is really in the source."""
     if not _normalize(quote):
         return "empty quote"
-    if _normalize(quote) not in _normalize(source):
+    if _normalize(quote) not in _normalize_source(source):
         return "quote is not in the source text"
     return None
 
@@ -141,6 +118,11 @@ def parse_amount(figure: ExtractedFigure) -> Amount | None:
     if (match[1] or match[2]) and figure.metric != Metric.CAPEX:
         number = -number  # capex is a cash outflow, reported to the SEC as a positive number
     return Amount(number * scale, scale.scaleb(number.as_tuple().exponent))
+
+
+@lru_cache(maxsize=16)
+def _normalize_source(source: str) -> str:
+    return _normalize(source)  # a filing is long, and every quote is checked against it
 
 
 def _normalize(text: str) -> str:

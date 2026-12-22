@@ -1,0 +1,12 @@
+# Send only what the Dockerfile copies, so .env can never end up in an image.
+*
+!backend/pyproject.toml
+!backend/alembic.ini
+!backend/app
+!backend/migrations
+!data
+!frontend
+frontend/node_modules
+frontend/dist
+**/__pycache__
+**/.env*
