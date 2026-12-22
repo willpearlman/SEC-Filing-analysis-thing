@@ -4,7 +4,7 @@
 **Phase 1: scaffold and data model**
 - `backend/` (FastAPI, `GET /health`), empty `frontend/`, `docs/`, and Postgres 17 in `docker-compose.yml`.
 - Tables: companies, filings, facts, llm_extractions. Migration `0001`.
-- CI runs ruff, the migration on an empty database, and pytest.
+- CI runs ruff, the migration on an empty database, and pytest on every push. Passing on GitHub.
 
 ## Run it (PowerShell, from `backend/`)
 1. Copy `.env.example` to `.env` in the repo root and set a password in both places.
@@ -26,7 +26,6 @@
 ## Known issues
 - Database tests are skipped when `DATABASE_URL` is not set. CI always sets it.
 - FastAPI's test client warns that `httpx` is deprecated in favor of `httpx2`. Harmless for now.
-- The CI workflow has not run on GitHub yet.
 
 ## Next
 - Phase 2, when given.
