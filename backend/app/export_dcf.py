@@ -10,14 +10,13 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
-from app.config import BACKEND_DIR, load_env
+from app.config import DOCS_DIR, load_env
 from app.db import database_url
 from app.dcf import DcfError, Valuation, scenarios, sensitivity, value
 from app.dcf_defaults import DERIVATIONS, YEARS_NEEDED, Defaults, derive
 from app.statements import AnnualStatement, load_statements
 from app.tag_map import LINE_ITEMS
 
-DOCS_DIR = BACKEND_DIR.parent / "docs"
 AMOUNTS = {"revenue": "USD", "debt": "USD", "cash": "USD", "diluted_shares": "shares"}
 
 METHOD = {

@@ -65,8 +65,13 @@ class AnnualStatement:
     items: dict[str, StatementItem]
 
 
-def load_statements(session: Session, ticker: str, years: int = 5) -> list[AnnualStatement]:
-    """Return the latest annual statements, newest first."""
+def load_statements(
+    session: Session, ticker: str, years: int = 5, accession_number: str | None = None
+) -> list[AnnualStatement]:
+    """Return the latest annual statements, newest first.
+
+    Pass an accession number to use only what that one filing reported.
+    """
     cik = session.scalar(select(Company.cik).where(Company.ticker == ticker))
     if cik is None:
         raise LookupError(f"{ticker} is not loaded; run: ingest {ticker}")
@@ -77,7 +82,7 @@ def load_statements(session: Session, ticker: str, years: int = 5) -> list[Annua
         .order_by(Filing.period_end.desc())
         .limit(years)
     ).all()
-    rows = session.execute(
+    query = (
         select(Fact, Filing)
         .join(
             Filing,
@@ -85,6 +90,8 @@ def load_statements(session: Session, ticker: str, years: int = 5) -> list[Annua
         )
         .where(Fact.cik == cik, Fact.period_end.in_(year_ends), Fact.tag.in_(_all_tags()))
     )
+    if accession_number:
+        query = query.where(Fact.accession_number == accession_number)
     facts = [
         SourceFact(
             tag=fact.tag,
@@ -97,7 +104,7 @@ def load_statements(session: Session, ticker: str, years: int = 5) -> list[Annua
             filing_date=filing.filing_date,
             filing_url=filing.filing_url,
         )
-        for fact, filing in rows
+        for fact, filing in session.execute(query)
     ]
     return [build_statement(facts, year_end) for year_end in year_ends]
 

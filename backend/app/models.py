@@ -92,7 +92,10 @@ class Fact(Base):
 
 
 class LlmExtraction(Base):
-    """LLM output, kept apart from reported facts."""
+    """One LLM call and its raw output, kept apart from reported facts.
+
+    Doubles as the response cache and the spending record, so failed calls are stored too.
+    """
 
     __tablename__ = "llm_extractions"
     __table_args__ = (
@@ -105,8 +108,11 @@ class LlmExtraction(Base):
             "kind",
             "model",
             "prompt_version",
+            "input_hash",
+            "run",
             name="uq_llm_extractions_run",
         ),
+        CheckConstraint("(output IS NULL) <> (error IS NULL)", name="output_or_error"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
@@ -115,8 +121,13 @@ class LlmExtraction(Base):
     kind: Mapped[str]
     model: Mapped[str]
     prompt_version: Mapped[str]
-    output: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    source_excerpt: Mapped[str]
+    input_hash: Mapped[str]  # changes when the prompt, schema or filing text sent changes
+    run: Mapped[int]  # repeats of the same request, to measure how much answers vary
+    output: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
+    error: Mapped[str | None]
+    input_tokens: Mapped[int]
+    output_tokens: Mapped[int]
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), server_default=func.now()
     )

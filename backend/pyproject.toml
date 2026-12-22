@@ -8,9 +8,11 @@ version = "0.1.0"
 requires-python = "==3.12.*"
 dependencies = [
     "alembic>=1.14,<2",
+    "anthropic>=2.24,<3",
     "fastapi>=0.115,<1",
     "httpx>=0.27,<1",
     "psycopg[binary]>=3.2,<4",
+    "pydantic>=2,<3",
     "sqlalchemy>=2.0,<2.1",
     "uvicorn>=0.32,<1",
 ]
@@ -25,6 +27,7 @@ dev = [
 ingest = "app.cli:main"
 statement-coverage = "app.coverage:main"
 dcf = "app.export_dcf:main"
+evaluate = "app.evaluate:main"
 
 [tool.setuptools]
 packages = ["app"]

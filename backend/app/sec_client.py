@@ -66,17 +66,31 @@ class SecClient:
     def company_facts(self, cik: str) -> dict[str, Any]:
         return self._get_json(COMPANY_FACTS_URL.format(cik=cik))
 
+    def filing_html(self, url: str) -> str:
+        """Filings never change once published, so the cached copy never expires."""
+        path = self._cache_path(url)
+        if not path.exists():
+            self._save(path, self._fetch(url))
+        return path.read_text(encoding="utf-8", errors="replace")
+
     def _get_json(self, url: str) -> dict[str, Any]:
-        cache_file = self._cache_dir / httpx.URL(url).path.lstrip("/")
-        if not self._refresh and self._is_fresh(cache_file):
-            return _parse(cache_file.read_bytes())
+        path = self._cache_path(url)
+        if not self._refresh and self._is_fresh(path):
+            return _parse(path.read_bytes())
         body = self._fetch(url)
         data = _parse(body)  # parse first, so a broken response is never cached
-        cache_file.parent.mkdir(parents=True, exist_ok=True)
-        partial = cache_file.with_name(cache_file.name + ".partial")
-        partial.write_bytes(body)
-        _replace(partial, cache_file)
+        self._save(path, body)
         return data
+
+    def _cache_path(self, url: str) -> Path:
+        return self._cache_dir / httpx.URL(url).path.lstrip("/")
+
+    @staticmethod
+    def _save(path: Path, body: bytes) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        partial = path.with_name(path.name + ".partial")
+        partial.write_bytes(body)
+        _replace(partial, path)
 
     @staticmethod
     def _is_fresh(path: Path) -> bool:

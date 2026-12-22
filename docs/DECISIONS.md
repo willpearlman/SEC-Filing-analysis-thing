@@ -50,3 +50,20 @@
 | High capex | Ease toward D&A, or hold | Hold, warn above 1.5 times D&A | Easing would need a guess | Will, on Claude's proposal |
 | Unusual tax rate | Reject, or warn | Warn outside 0% to 50% | It can be real, but should be seen | Claude |
 | Number type | Float or decimal | Decimal | Keeps reported values exact | Claude |
+
+## Phase 5: LLM extraction (2026-12-22)
+
+| Decision | Options | Choice | Reason | Decided by |
+|---|---|---|---|---|
+| Model and spend cap | - | `claude-haiku-5-5` by default, both read from `.env` | Requirement; Will approved a $3 total cap | Will |
+| Text sent | Whole filing, or sections | Risk Factors and MD&A for insights; income and cash flow statements for numbers | Cheaper, and stays under the 100,000-token price jump | Will, on Claude's proposal |
+| Quote matching | Exact, or loose | Word for word, ignoring only spacing and quote or dash style | A looser match would let altered quotes through | Will, on Claude's proposal |
+| Units | Model converts, or Python | Model copies the printed number and unit; Python converts | The LLM never calculates | Will, on Claude's proposal |
+| `llm_extractions` table | Keep, or change | Migration `0002`: adds run, tokens, cost and outcome; quotes move into the output | One call returns several quotes, and failed calls cost money too | Will, on Claude's proposal |
+| Cache key | Filing, prompt version, model | Those, plus the run and a hash of exactly what was sent | An edited prompt must not return an old answer | Will set the first three, Claude added the rest |
+| Final companies | - | NVDA, HD, PG, UPS, MCD, fixed before any run | NVDA and MCD have unusual layouts | Will, on Claude's proposal |
+| Repeats | 1 run, or 3 | 3 runs, 3 fiscal years per filing | Shows how much answers vary; more numbers to score | Will, on Claude's proposal |
+| When to stop tuning v2 | Keep editing, or stop | Stopped after one revision | v2 had no number errors and 1 rejected quote in 60; more edits would fit these five companies only | Claude |
+| Page numbers in the text | Leave, or strip | Strip lines holding only a page number, for both versions | They split sentences and caused false rejections | Claude |
+| Insight sample for review | Best ones, or random | Random with a fixed seed, 4 per final company | Nobody can pick flattering examples | Will, on Claude's proposal |
+| Effort level | low to max | `medium` | The model's default | Claude |
