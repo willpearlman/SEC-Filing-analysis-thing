@@ -1,48 +1,24 @@
 """Runs the real migration on a new, empty database. Needs DATABASE_URL."""
 
-import os
-import uuid
 from datetime import date
 from decimal import Decimal
-from pathlib import Path
 
 import pytest
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import create_engine, func, inspect, make_url, select, text
+from sqlalchemy import func, inspect, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import Company, Fact, Filing
+from tests.conftest import ALEMBIC_INI
 
-ALEMBIC_INI = Path(__file__).parents[1] / "alembic.ini"
 CIK = "0000000001"
 
-pytestmark = pytest.mark.skipif("DATABASE_URL" not in os.environ, reason="DATABASE_URL is not set")
-
 
 @pytest.fixture
-def empty_db(monkeypatch):
-    """Create a throwaway database so the developer's own data is never touched."""
-    url = make_url(os.environ["DATABASE_URL"])
-    name = f"test_{uuid.uuid4().hex}"
-    admin = create_engine(url, isolation_level="AUTOCOMMIT")
-    with admin.connect() as conn:
-        conn.execute(text(f"CREATE DATABASE {name}"))
-    test_url = url.set(database=name)
-    monkeypatch.setenv("DATABASE_URL", test_url.render_as_string(hide_password=False))
-    engine = create_engine(test_url)
-    yield engine
-    engine.dispose()
-    with admin.connect() as conn:
-        conn.execute(text(f"DROP DATABASE {name} WITH (FORCE)"))
-    admin.dispose()
-
-
-@pytest.fixture
-def session(empty_db):
-    command.upgrade(Config(ALEMBIC_INI), "head")
-    with Session(empty_db) as s:
+def session(migrated_db):
+    with Session(migrated_db) as s:
         s.add(Company(cik=CIK, name="Example Co"))
         s.flush()
         for accession in ("original", "restated"):
